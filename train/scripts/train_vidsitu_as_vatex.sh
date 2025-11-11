@@ -1,0 +1,25 @@
+DATA_PATH="/root/autodl-tmp/home/weihanxiao/ucofia_vidsitu/Data"
+python -m torch.distributed.run \
+    --master_port 29501 \
+    --nproc_per_node=1 main_ucofia.py \
+    --do_train \
+    --num_thread_reader=1 \
+    --lr 1e-4 \
+    --batch_size=128  \
+    --batch_size_val 128 \
+    --epochs=3  \
+    --n_display=100 \
+    --data_path "${DATA_PATH}/data" \
+    --features_path "${DATA_PATH}/features" \
+    --output_dir "${DATA_PATH}/output" \
+    --max_words 76 \
+    --max_frames 8 \
+    --datatype vatex \
+    --feature_framerate 4 \
+    --coef_lr 1e-3 \
+    --freeze_layer_num 0 \
+    --slice_framepos 2 \
+    --loose_type \
+    --linear_patch 2d \
+    --sim_header seqTransf \
+    --pretrained_clip_name ViT-B/32

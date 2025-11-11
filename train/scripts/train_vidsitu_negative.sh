@@ -1,0 +1,26 @@
+DATA_PATH="/home/weihanxiao/ucofia_vidsitu/Data"
+python -m torch.distributed.run \
+    --master_port 29501 \
+    --nproc_per_node=1 main_ucofia_with_negative_text.py \
+    --do_train \
+    --num_thread_reader=1 \
+    --lr 1e-4 \
+    --batch_size=48  \
+    --batch_size_val 96 \
+    --epochs=3  \
+    --n_display=100 \
+    --data_path "${DATA_PATH}/data_train" \
+    --features_path "${DATA_PATH}/features" \
+    --output_dir "${DATA_PATH}/output" \
+    --max_words 76 \
+    --max_frames 8 \
+    --datatype vidsitu \
+    --feature_framerate 4 \
+    --coef_lr 1e-3 \
+    --freeze_layer_num 0 \
+    --slice_framepos 2 \
+    --loose_type \
+    --linear_patch 2d \
+    --sim_header seqTransf \
+    --pretrained_clip_name ViT-B/32 \
+    --init_model "${DATA_PATH}/output_without_negative/pytorch_model.bin.2"
